@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UJJWALVERSE | Knowledge Hub</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#5bcaff;--purple:#9870ff}
+body{
+ margin:0;color:#fff;font-family:Arial,sans-serif;
+ background:radial-gradient(ellipse at 50% 40%,#17265c 0%,#090d25 48%,#02030b 100%);
+ min-height:100vh;overflow-x:hidden
+}
+.space{position:fixed;inset:0;z-index:-3;overflow:hidden}
+.stars,.stars2{
+ position:absolute;inset:-50%;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:65px 65px;opacity:.4;
+ animation:stars 100s linear infinite
+}
+.stars2{background-size:110px 110px;opacity:.25;animation-duration:150s;animation-direction:reverse}
+.nebula{
+ position:absolute;width:650px;height:650px;border-radius:50%;
+ left:50%;top:40%;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,#4135a944,#273c8b33 35%,#572c8b22 55%,transparent 72%);
+ filter:blur(25px)
+}
+@keyframes stars{to{transform:translate(100px,100px)}}
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 5%;gap:15px;flex-wrap:wrap;
+ background:#03081799;border-bottom:1px solid #65caff30;
+ backdrop-filter:blur(12px)
+}
+.logo{font-weight:900;font-size:22px;letter-spacing:2px;color:#8fdcff;text-shadow:0 0 15px #358cff}
+nav a{color:#d4e3ff;text-decoration:none;margin:7px;font-size:13px}
+nav a:hover{color:#69d9ff}
+.hero{text-align:center;padding:65px 15px 35px}
+.tag{color:#8cdbff;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(34px,7vw,65px);margin:15px 0;text-shadow:0 0 25px #666fff}
+h1 span{background:linear-gradient(90deg,#55dfff,#a88bff);background-clip:text;color:transparent}
+.hero p{color:#c4d3ed;max-width:650px;margin:12px auto;line-height:1.7}
+.blackhole{
+ width:210px;height:210px;margin:40px auto 15px;position:relative;
+ border-radius:50%;
+ background:radial-gradient(circle,#000 0 28%,#171032 36%,#6734b8 44%,#36aaff 51%,#28205b 59%,transparent 69%);
+ filter:drop-shadow(0 0 25px #5375ff);
+ animation:float 6s ease-in-out infinite
+}
+.blackhole:before{
+ content:"";position:absolute;inset:30px -35px;border:9px solid #8c70ff;
+ border-radius:50%;transform:rotate(-25deg);filter:blur(3px);opacity:.65
+}
+@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
+.controls{max-width:1100px;margin:25px auto;padding:0 18px}
+.search{
+ width:100%;padding:16px 18px;border-radius:14px;
+ border:1px solid #6b8bdc66;background:#0b1435;color:white;
+ font-size:15px;outline:none
+}
+.categories{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.cat{
+ padding:10px 15px;border:1px solid #6581c966;border-radius:30px;
+ background:#111c42;color:#dce7ff;cursor:pointer
+}
+.cat.active,.cat:hover{background:linear-gradient(110deg,#2879dd,#713dd4);color:white}
+.grid{
+ width:min(1200px,94%);margin:25px auto 65px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:22px
+}
+.card{
+ overflow:hidden;border-radius:19px;
+ background:linear-gradient(145deg,#182b50d9,#080d28ee);
+ border:1px solid #6b9cff55;box-shadow:0 15px 40px #0008;
+ transition:.35s;backdrop-filter:blur(12px)
+}
+.card:hover{transform:translateY(-8px) perspective(700px) rotateX(2deg);border-color:#6ee2ff;box-shadow:0 0 28px #348dff55}
+.card img{width:100%;height:175px;object-fit:cover;display:block;background:#18264b}
+.card-content{padding:18px}
+.card small{color:#7ddcff;letter-spacing:1px}
+.card h3{margin:9px 0;color:#d8eaff;font-size:20px}
+.card p{color:#b9c8e4;line-height:1.6;font-size:14px;min-height:65px}
+.explore{
+ width:100%;padding:12px;border:0;border-radius:10px;
+ color:white;background:linear-gradient(100deg,#287fe9,#8145dc);
+ font-weight:bold;cursor:pointer
+}
+.modal{
+ position:fixed;inset:0;background:#000c;z-index:10;
+ display:none;align-items:center;justify-content:center;padding:18px
+}
+.modal.show{display:flex}
+.modal-box{
+ width:min(650px,100%);max-height:85vh;overflow:auto;
+ background:linear-gradient(145deg,#172653,#090d25);
+ border:1px solid #78baff77;border-radius:20px;padding:25px;
+ box-shadow:0 0 45px #416bff55
+}
+.modal-box h2{color:#85dfff}
+.modal-box p{line-height:1.8;color:#d0dcf1}
+.close{float:right;background:#28365e;color:white;border:0;padding:9px 14px;border-radius:8px;cursor:pointer}
+footer{text-align:center;padding:30px;color:#8298be;border-top:1px solid #5acfff33;font-size:13px}
+.empty{text-align:center;color:#b9c8e4;grid-column:1/-1;padding:40px}
+@media(max-width:600px){nav{justify-content:center}.hero{padding-top:45px}.blackhole{width:175px;height:175px}}
+</style>
+</head>
+<body>
+<div class="space">
+ <div class="stars"></div><div class="stars2"></div><div class="nebula"></div>
+</div>
+
+<nav>
+ <div class="logo">✦ UJJWALVERSE</div>
+ <div>
+  <a href="index.html">Home</a>
+  <a href="study.html">Study</a>
+  <a href="quiz.html">Quiz</a>
+  <a href="knowledge.html">Knowledge</a>
+  <a href="science.html">Science</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="tag">✦ EXPLORE THE UNKNOWN</div>
+ <h1>UNIVERSAL <span>KNOWLEDGE</span></h1>
+ <p>Discover the mysteries of our universe, explore Earth's wonders, learn about incredible inventions and unlock fascinating facts from every corner of knowledge.</p>
+ <div class="blackhole"></div>
+ <p>EXPLORE. LEARN. DISCOVER.</p>
+</section>
+
+<section class="controls">
+ <input class="search" id="search" type="search" placeholder="🔎 Search knowledge...">
+ <div class="categories" id="categories">
+  <button class="cat active" data-category="All">All Topics</button>
+  <button class="cat" data-category="Space">🌌 Space</button>
+  <button class="cat" data-category="Earth">🌍 Earth</button>
+  <button class="cat" data-category="Animals">🦁 Animals</button>
+  <button class="cat" data-category="Human Body">🧬 Human Body</button>
+  <button class="cat" data-category="History">🏛️ History</button>
+  <button class="cat" data-category="Technology">💻 Technology</button>
+  <button class="cat" data-category="Science">🔬 Science</button>
+ </div>
+</section>
+
+<section class="grid" id="grid"></section>
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <button class="close" id="close">✕ Close</button>
+  <div id="detail"></div>
+ </div>
+</div>
+
+<footer>© 2026 UJJWALVERSE | Explore. Learn. Discover.</footer>
+
+<script>
+const topics=[
+{title:"The Solar System",category:"Space",image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800",desc:"Explore our solar neighbourhood.",detail:"Our Solar System consists of the Sun, eight planets, their moons, dwarf planets, asteroids and comets. The Sun contains most of the Solar System's mass and its gravity keeps the planets in orbit."},
+{title:"Black Holes",category:"Space",image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800",desc:"Discover the mysterious objects in space.",detail:"A black hole is a region of space where gravity is so strong that nothing, not even light, can escape from within its event horizon. Scientists study black holes using their effects on nearby matter and light."},
+{title:"The Milky Way",category:"Space",image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800",desc:"Our home galaxy among billions.",detail:"The Milky Way is a barred spiral galaxy containing our Solar System. It has hundreds of billions of stars and a supermassive black hole at its centre."},
+{title:"The Moon",category:"Space",image:"https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?w=800",desc:"Learn about Earth's natural satellite.",detail:"The Moon is Earth's only natural permanent satellite. Its changing appearance through the month is caused by the changing positions of the Sun, Earth and Moon."},
+{title:"The Blue Planet",category:"Earth",image:"https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=800",desc:"Explore our amazing home planet.",detail:"Earth is the third planet from the Sun. It has liquid water on its surface, a protective atmosphere and conditions that support a huge variety of life."},
+{title:"Volcanoes",category:"Earth",image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800",desc:"Discover how volcanoes shape our world.",detail:"A volcano is an opening in Earth's crust through which molten rock, gases and ash can escape. Volcanic activity helps create new landforms and changes Earth's surface."},
+{title:"Oceans",category:"Earth",image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",desc:"Explore the vast underwater world.",detail:"Oceans cover about 71 percent of Earth's surface. They regulate climate, support marine ecosystems and play an important role in the water cycle."},
+{title:"Rainforests",category:"Earth",image:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=800",desc:"Discover the biodiversity of forests.",detail:"Tropical rainforests are warm, wet ecosystems with extraordinary biodiversity. They provide habitats for many species and help regulate the global climate."},
+{title:"The Blue Whale",category:"Animals",image:"https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=800",desc:"Meet the largest animal known to exist.",detail:"The blue whale is the largest known animal to have ever lived. It is a marine mammal that feeds mainly on tiny shrimp-like animals called krill."},
+{title:"Elephants",category:"Animals",image:"https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=800",desc:"Learn about intelligent giant mammals.",detail:"Elephants are highly social mammals with excellent memories. They use their trunks for breathing, smelling, drinking and grasping objects."},
+{title:"Butterflies",category:"Animals",image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",desc:"Explore colourful insects and metamorphosis.",detail:"Butterflies undergo complete metamorphosis: egg, caterpillar, pupa and adult. Many adult butterflies feed on nectar and help pollinate flowers."},
+{title:"Penguins",category:"Animals",image:"https://images.unsplash.com/photo-1551986782-d0169b3f8fa7?w=800",desc:"Discover the birds of the Southern Hemisphere.",detail:"Penguins are flightless birds adapted for swimming. Their wings work like flippers, helping them move efficiently underwater."},
+{title:"The Human Brain",category:"Human Body",image:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=800",desc:"Explore the body's control centre.",detail:"The brain is the main control centre of the nervous system. It processes information, supports memory and learning, and coordinates many body functions."},
+{title:"The Human Heart",category:"Human Body",image:"https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800",desc:"Discover how blood circulates.",detail:"The heart is a muscular organ that pumps blood through the circulatory system. Blood carries oxygen and nutrients to body tissues."},
+{title:"The Skeleton",category:"Human Body",image:"https://images.unsplash.com/photo-1530210124550-912dc1381cb8?w=800",desc:"Learn about bones and the human framework.",detail:"The adult human skeleton typically has 206 bones. It supports the body, protects organs and works with muscles to produce movement."},
+{title:"The Human Eye",category:"Human Body",image:"https://images.unsplash.com/photo-1508004680771-708b02aabdc0?w=800",desc:"Discover how vision works.",detail:"The eye detects light and sends signals to the brain through the optic nerve. The brain interprets these signals to create the experience of sight."},
+{title:"Ancient Egypt",category:"History",image:"https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?w=800",desc:"Explore one of the world's oldest civilisations.",detail:"Ancient Egyptian civilisation developed along the Nile River. It is known for its pyramids, hieroglyphic writing, art and advances in architecture."},
+{title:"The Great Wall",category:"History",image:"https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=800",desc:"Discover a remarkable historic structure.",detail:"The Great Wall of China is a network of fortifications built and rebuilt over many centuries. It served defensive purposes and is a major cultural landmark."},
+{title:"The Printing Press",category:"History",image:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800",desc:"Learn about a world-changing invention.",detail:"Johannes Gutenberg's movable-type printing system in Europe helped make books more widely available and accelerated the spread of information."},
+{title:"The Internet",category:"Technology",image:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=800",desc:"Explore the global network connecting people.",detail:"The Internet is a worldwide network of connected computer networks. It enables communication, information sharing and many digital services."},
+{title:"Artificial Intelligence",category:"Technology",image:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800",desc:"Discover how machines learn and assist.",detail:"Artificial intelligence is a field of computing that develops systems able to perform tasks such as recognising patterns, understanding language and making predictions."},
+{title:"Robotics",category:"Technology",image:"https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800",desc:"Meet machines designed to perform tasks.",detail:"Robotics combines engineering, electronics and computer science to design and operate robots. Robots can be used in manufacturing, research, exploration and healthcare."},
+{title:"The Microscope",category:"Science",image:"https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=800",desc:"See the tiny world invisible to our eyes.",detail:"A microscope is an instrument that magnifies small objects. It allows scientists to study cells, microorganisms and structures too small to see unaided."},
+{title:"DNA",category:"Science",image:"https://images.unsplash.com/photo-1530210124550-912dc1381cb8?w=800",desc:"Explore the molecule carrying genetic information.",detail:"DNA stores hereditary information in living organisms. Its structure is a double helix, and sections of DNA called genes help guide the development and functioning of organisms."},
+{title:"The Water Cycle",category:"Science",image:"https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=800",desc:"Understand how water moves around Earth.",detail:"The water cycle includes evaporation, condensation, precipitation and collection. Water continuously moves between the atmosphere, land and oceans."},
+{title:"Electricity",category:"Science",image:"https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800",desc:"Discover the power behind modern life.",detail:"Electricity involves the presence and movement of electric charge. It powers homes, communication systems, transport and countless technologies."}
+];
+
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+let active="All";
+
+function render(){
+ const term=search.value.toLowerCase().trim();
+ const filtered=topics.filter(t=>(active==="All"||t.category===active)&&
+ (t.title.toLowerCase().includes(term)||t.desc.toLowerCase().includes(term)||t.category.toLowerCase().includes(term)));
+ grid.innerHTML="";
+ if(!filtered.length){
+  grid.innerHTML='<div class="empty">No matching knowledge found. Try another search.</div>';
+  return;
+ }
+ filtered.forEach(t=>{
+  const card=document.createElement("article");
+  card.className="card";
+  const img=document.createElement("img");
+  img.src=t.image;
+  img.alt=t.title;
+  img.loading="lazy";
+  img.onerror=function(){this.style.display="none"};
+  const content=document.createElement("div");
+  content.className="card-content";
+  const small=document.createElement("small");
+  small.textContent=t.category.toUpperCase();
+  const h=document.createElement("h3");
+  h.textContent=t.title;
+  const p=document.createElement("p");
+  p.textContent=t.desc;
+  const btn=document.createElement("button");
+  btn.className="explore";
+  btn.textContent="EXPLORE TOPIC ↗";
+  btn.addEventListener("click",()=>openTopic(t));
+  content.append(small,h,p,btn);
+  card.append(img,content);
+  grid.append(card);
+ });
+}
+function openTopic(t){
+ document.getElementById("detail").innerHTML="";
+ const heading=document.createElement("h2");
+ heading.textContent=t.title;
+ const category=document.createElement("small");
+ category.textContent=t.category.toUpperCase();
+ category.style.color="#83dfff";
+ const paragraph=document.createElement("p");
+ paragraph.textContent=t.detail;
+ document.getElementById("detail").append(category,heading,paragraph);
+ document.getElementById("modal").classList.add("show");
+}
+document.getElementById("close").addEventListener("click",()=>document.getElementById("modal").classList.remove("show"));
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")e.currentTarget.classList.remove("show");
+});
+search.addEventListener("input",render);
+document.querySelectorAll(".cat").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  active=btn.dataset.category;
+  render();
+ });
+});
+render();
+</script>
+</body>
+</html>
