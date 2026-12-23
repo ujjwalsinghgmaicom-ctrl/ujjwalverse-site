@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UJJWALVERSE | Quiz Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:white;font-family:Arial,sans-serif;background:radial-gradient(ellipse at 50% 45%,#17265b 0%,#090d25 48%,#02030c 100%);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;width:340px;height:340px;border-radius:50%;left:50%;top:45%;transform:translate(-50%,-50%);background:radial-gradient(circle,#000 0 24%,#10102c 26%,#4935a5 38%,#31a6ff 44%,#17113c 51%,transparent 66%);filter:drop-shadow(0 0 35px #5b49ff);z-index:-1;animation:float 7s ease-in-out infinite}
+body:after{content:"";position:fixed;inset:0;background-image:radial-gradient(white 1px,transparent 1px),radial-gradient(#8daaff 1px,transparent 1px);background-size:65px 65px,105px 105px;opacity:.25;pointer-events:none;z-index:-1}
+@keyframes float{50%{transform:translate(-50%,-54%) scale(1.06)}}
+header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:#8fcaff;text-shadow:0 0 15px #387dff}
+nav a{color:#d5dfff;text-decoration:none;margin:8px;font-size:13px}
+main{width:min(900px,92%);margin:25px auto 60px}
+.panel{background:rgba(9,14,42,.83);border:1px solid rgba(121,154,255,.35);border-radius:20px;padding:25px;box-shadow:0 15px 50px #0009,0 0 25px #3b55ba30;backdrop-filter:blur(12px);margin-bottom:18px}
+h1{font-size:clamp(28px,6vw,48px);margin:5px 0 12px;text-shadow:0 0 20px #687dff}
+h2{margin-top:0;color:#a8c9ff}
+p{color:#c5d0ed;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+.stat{background:#17224b;padding:15px 8px;border-radius:13px;text-align:center;border:1px solid #455ca0}
+.stat strong{display:block;font-size:24px;color:#8ed8ff}
+.stat span{font-size:11px;color:#c4ccef}
+button{border:0;border-radius:12px;padding:14px 19px;background:linear-gradient(110deg,#347eff,#873cff);color:white;font-size:15px;font-weight:bold;cursor:pointer;box-shadow:0 5px 20px #4b57ff55}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#202d58;box-shadow:none;border:1px solid #6178bb}
+.center{text-align:center}
+.hidden{display:none!important}
+.progress{height:9px;background:#202b51;border-radius:20px;overflow:hidden;margin:15px 0}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,#37caff,#a15aff);transition:.3s}
+.option{display:block;width:100%;text-align:left;margin:10px 0;background:#17244b;border:1px solid #435b9d;box-shadow:none}
+.option.correct{background:#14563f;border-color:#4cda9a}
+.option.wrong{background:#642b45;border-color:#ff7a9d}
+#feedback{min-height:25px;color:#a6e7ff}
+.history-item{padding:12px;margin:8px 0;background:#121d40;border-radius:10px;color:#d3e2ff}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.panel{padding:18px}header{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ UJJWALVERSE</div>
+<nav><a href="index.html">HOME</a><a href="study.html">STUDY</a><a href="quiz.html">QUIZ</a></nav>
+</header>
+<main>
+<section class="panel center" id="home">
+<p>EXPLORE • LEARN • DISCOVER</p>
+<h1>QUIZ UNIVERSE</h1>
+<p>Enter the Science Mission. Answer 10 questions and test your knowledge!</p>
+<div class="stats">
+<div class="stat"><strong id="played">0</strong><span>MISSIONS</span></div>
+<div class="stat"><strong id="totalCorrect">0</strong><span>CORRECT</span></div>
+<div class="stat"><strong id="totalWrong">0</strong><span>WRONG</span></div>
+<div class="stat"><strong id="accuracy">0%</strong><span>ACCURACY</span></div>
+</div>
+<button id="startBtn">🚀 START MISSION</button>
+</section>
+
+<section class="panel hidden" id="game">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<strong id="mission">MISSION 1</strong><strong id="score">SCORE: 0</strong>
+</div>
+<div class="progress"><div id="progressBar"></div></div>
+<p id="questionNumber">QUESTION 1 / 10</p>
+<p id="topic" style="color:#8bd9ff">SCIENCE</p>
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="feedback"></p>
+<button id="nextBtn" disabled>NEXT QUESTION →</button>
+</section>
+
+<section class="panel center hidden" id="result">
+<h1>MISSION COMPLETE!</h1>
+<h2 id="finalScore">0 / 10</h2>
+<p id="resultMessage"></p>
+<button id="againBtn">🚀 PLAY AGAIN</button>
+<button class="secondary" id="homeBtn">DASHBOARD</button>
+</section>
+
+<section class="panel">
+<h2>🏆 MISSION HISTORY</h2>
+<div id="history">No missions completed yet.</div>
+<button class="secondary" id="resetBtn">Reset Progress</button>
+</section>
+</main>
+<script>
+(function(){
+"use strict";
+
+const questions=[
+["What is the basic unit of life?","Cell","Atom","Tissue","Organ",0],
+["Which planet is known as the Red Planet?","Venus","Mars","Jupiter","Mercury",1],
+["What is the chemical formula of water?","CO2","O2","H2O","NaCl",2],
+["Which gas do plants absorb?","Oxygen","Nitrogen","Carbon dioxide","Hydrogen",2],
+["What is the centre of an atom called?","Nucleus","Electron","Shell","Molecule",0],
+["Which organ pumps blood?","Lungs","Heart","Kidney","Brain",1],
+["How many bones are in an adult human body?","106","206","306","406",1],
+["Which is the largest planet?","Earth","Saturn","Jupiter","Neptune",2],
+["What is the SI unit of force?","Joule","Watt","Newton","Pascal",2],
+["Which vitamin is produced in skin by sunlight?","Vitamin A","Vitamin B","Vitamin C","Vitamin D",3],
+["Which part of a plant makes food?","Root","Leaf","Stem","Flower",1],
+["Which gas is most abundant in Earth's atmosphere?","Oxygen","Carbon dioxide","Nitrogen","Hydrogen",2],
+["What is the boiling point of water at sea level?","50°C","75°C","100°C","150°C",2],
+["Which blood cells fight infection?","Red cells","White cells","Platelets","Plasma",1],
+["Which planet has prominent rings?","Mars","Saturn","Mercury","Earth",1],
+["What is the nearest star to Earth?","Sirius","Sun","Polaris","Vega",1],
+["Which force pulls objects toward Earth?","Friction","Magnetism","Gravity","Electricity",2],
+["What is the hardest natural substance?","Gold","Iron","Diamond","Silver",2],
+["Which organ helps us breathe?","Heart","Lungs","Liver","Stomach",1],
+["What is the freezing point of water?","0°C","10°C","50°C","100°C",0],
+["Which animal is a mammal?","Shark","Frog","Whale","Crocodile",2],
+["Which metal is liquid at room temperature?","Iron","Mercury","Copper","Aluminium",1],
+["What is the main source of energy for Earth?","Moon","Sun","Wind","Coal",1],
+["Which planet is closest to the Sun?","Venus","Earth","Mercury","Mars",2],
+["What is the study of plants called?","Zoology","Botany","Geology","Ecology",1],
+["Which instrument measures temperature?","Barometer","Thermometer","Ammeter","Compass",1],
+["Which part of the cell contains genetic material?","Nucleus","Cell wall","Cytoplasm","Membrane",0],
+["What is the chemical symbol for oxygen?","Ox","O","Og","Om",1],
+["Which is the largest ocean?","Atlantic","Indian","Arctic","Pacific",3],
+["How many planets are in our solar system?","7","8","9","10",1],
+["Which gas do humans breathe in for respiration?","Carbon dioxide","Oxygen","Helium","Methane",1],
+["What is the unit of electric current?","Volt","Ohm","Ampere","Watt",2],
+["Which part of the eye controls light entering?","Retina","Iris","Lens","Cornea",1],
+["Which vitamin helps blood clot?","Vitamin K","Vitamin C","Vitamin D","Vitamin B12",0],
+["Which is the smallest planet?","Mars","Mercury","Venus","Earth",1],
+["What is the pH of pure water?","3","5","7","10",2],
+["Which layer protects Earth from much UV radiation?","Ozone layer","Core","Mantle","Crust",0],
+["What is the main gas in the Sun?","Oxygen","Hydrogen","Nitrogen","Carbon dioxide",1],
+["Which animal is known as the ship of the desert?","Horse","Camel","Elephant","Yak",1],
+["Which simple machine is a seesaw?","Pulley","Lever","Wheel","Wedge",1],
+["What is the speed of light approximately?","300,000 km/s","30 km/s","3,000 km/s","3 km/s",0],
+["Which planet is famous for its Great Red Spot?","Jupiter","Mars","Saturn","Venus",0],
+["Which organ filters blood to make urine?","Liver","Kidney","Heart","Lungs",1],
+["Which gas is used by plants during photosynthesis?","Oxygen","Carbon dioxide","Nitrogen","Helium",1],
+["What is the centre of our solar system?","Earth","Moon","Sun","Jupiter",2],
+["Which material is a good conductor of electricity?","Rubber","Plastic","Copper","Wood",2],
+["What is the unit of energy?","Joule","Newton","Ampere","Metre",0],
+["Which part of the brain controls balance?","Cerebellum","Cerebrum","Medulla","Spinal cord",0],
+["Which natural satellite orbits Earth?","Sun","Moon","Mars","Venus",1],
+["What is the process of liquid changing to gas?","Freezing","Condensation","Evaporation","Melting",2],
+["Which is the largest mammal?","Elephant","Blue whale","Giraffe","Rhino",1],
+["Which scientist proposed the laws of motion?","Newton","Einstein","Darwin","Bohr",0],
+["What is the chemical symbol for gold?","Ag","Go","Au","Gd",2],
+["Which part of the plant absorbs water?","Flower","Leaf","Root","Fruit",2],
+["What is the main function of red blood cells?","Fight germs","Carry oxygen","Digest food","Make hormones",1],
+["Which planet is called Earth's twin?","Venus","Mars","Neptune","Saturn",0],
+["Which instrument measures air pressure?","Thermometer","Barometer","Hygrometer","Speedometer",1],
+["What is the nearest planet to Earth on average?","Venus","Mercury","Mars","Jupiter",1],
+["Which state of matter has a fixed shape?","Gas","Liquid","Solid","Plasma",2],
+["What is the study of earthquakes called?","Seismology","Biology","Astronomy","Meteorology",0],
+["Which part of the body contains the smallest bones?","Hand","Ear","Foot","Nose",1],
+["What is the main component of natural gas?","Methane","Oxygen","Nitrogen","Carbon monoxide",0],
+["Which planet rotates on its side?","Uranus","Mars","Earth","Mercury",0],
+["Which blood group is known as the universal red-cell donor?","AB positive","O negative","A positive","B negative",1],
+["What is the process of a solid changing into liquid?","Freezing","Melting","Evaporation","Condensation",1],
+["Which branch of science studies matter and energy?","Biology","Physics","Botany","Zoology",1],
+["What is the largest organ of the human body?","Heart","Skin","Liver","Brain",1],
+["Which gas is essential for combustion?","Oxygen","Helium","Nitrogen","Neon",0],
+["Which planet is famous for its blue colour due to methane?","Neptune","Mars","Mercury","Venus",0]
+];
+
+const $=id=>document.getElementById(id);
+const KEY="uv_quiz_final_v1";
+let data;
+try{
+data=JSON.parse(localStorage.getItem(KEY))||{};
+}catch(e){data={};}
+data.played=Number(data.played)||0;
+data.correct=Number(data.correct)||0;
+data.wrong=Number(data.wrong)||0;
+data.used=Array.isArray(data.used)?data.used:[];
+data.history=Array.isArray(data.history)?data.history:[];
+let mission=[],position=0,score=0,answered=false;
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(data));
+}
+function dashboard(){
+$("played").textContent=data.played;
+$("totalCorrect").textContent=data.correct;
+$("totalWrong").textContent=data.wrong;
+let total=data.correct+data.wrong;
+$("accuracy").textContent=total?Math.round(data.correct/total*100)+"%":"0%";
+$("history").innerHTML=data.history.length?
+data.history.slice(0,8).map((x,i)=>'<div class="history-item">Mission '+(data.played-i)+' — '+x.score+'/10 correct</div>').join(""):"No missions completed yet.";
+}
+function startMission(){
+let remaining=questions.map((q,i)=>i).filter(i=>!data.used.includes(i));
+if(remaining.length<10){
+data.used=[];
+remaining=questions.map((q,i)=>i);
+}
+remaining.sort(()=>Math.random()-.5);
+mission=remaining.slice(0,10);
+data.used=data.used.concat(mission);
+save();
+position=0;
+score=0;
+$("home").classList.add("hidden");
+$("result").classList.add("hidden");
+$("game").classList.remove("hidden");
+showQuestion();
+}
+function showQuestion(){
+answered=false;
+let q=questions[mission[position]];
+$("mission").textContent="MISSION "+(data.played+1);
+$("score").textContent="SCORE: "+score;
+$("questionNumber").textContent="QUESTION "+(position+1)+" / 10";
+$("progressBar").style.width=(position*10)+"%";
+$("topic").textContent="SCIENCE UNIVERSE";
+$("question").textContent=q[0];
+$("options").innerHTML="";
+$("feedback").textContent="";
+$("nextBtn").disabled=true;
+q.slice(1,5).forEach((option,i)=>{
+let btn=document.createElement("button");
+btn.className="option";
+btn.textContent=String.fromCharCode(65+i)+". "+option;
+btn.addEventListener("click",()=>chooseAnswer(i,btn));
+$("options").appendChild(btn);
+});
+}
+function chooseAnswer(index,button){
+if(answered)return;
+answered=true;
+let q=questions[mission[position]];
+let buttons=$("options").querySelectorAll("button");
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===q[5])b.classList.add("correct");
+});
+if(index===q[5]){
+score++;
+data.correct++;
+$("feedback").textContent="✓ Correct Answer!";
+}else{
+data.wrong++;
+button.classList.add("wrong");
+$("feedback").textContent="✦ Correct answer: "+q[q[5]+1];
+}
+$("score").textContent="SCORE: "+score;
+$("nextBtn").disabled=false;
+save();
+}
+function nextQuestion(){
+if(!answered)return;
+position++;
+if(position<10){
+showQuestion();
+}else{
+finishMission();
+}
+}
+function finishMission(){
+data.played++;
+data.history.unshift({score:score});
+data.history=data.history.slice(0,8);
+save();
+$("game").classList.add("hidden");
+$("result").classList.remove("hidden");
+$("finalScore").textContent=score+" / 10";
+$("resultMessage").textContent=score>=8?"Excellent mission! 🌟":score>=5?"Good work, keep exploring! 🚀":"Keep learning. Your next mission awaits!";
+dashboard();
+}
+function goHome(){
+$("result").classList.add("hidden");
+$("home").classList.remove("hidden");
+dashboard();
+}
+$("startBtn").addEventListener("click",startMission);
+$("nextBtn").addEventListener("click",nextQuestion);
+$("againBtn").addEventListener("click",startMission);
+$("homeBtn").addEventListener("click",goHome);
+$("resetBtn").addEventListener("click",function(){
+if(confirm("Reset all quiz progress?")){
+data={played:0,correct:0,wrong:0,used:[],history:[]};
+save();
+dashboard();
+}
+});
+dashboard();
+})();
+</script>
+</body>
+</html>
