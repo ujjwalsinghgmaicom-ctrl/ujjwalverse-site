@@ -1,0 +1,358 @@
+
+<html lang="en">
+<head>
+<meta  if(total>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UJJWALVERSE | Explore. Learn. Discover.</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --blue:#55a8ff;--purple:#a77bff;--cyan:#6beaff;
+ --glass:rgba(17,25,58,.72);
+}
+body{
+ font-family:Arial,sans-serif;color:#fff;min-height:100vh;
+ background:#030613;overflow-x:hidden;
+}
+.space{position:fixed;inset:0;z-index:-2;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 40%,#172653,#080c21 55%,#02030a 100%)}
+.stars,.stars2{
+ position:absolute;inset:-50%;width:200%;height:200%;
+ background-image:radial-gradient(2px 2px at 40px 60px,#fff,transparent),
+ radial-gradient(1px 1px at 130px 180px,#a9caff,transparent),
+ radial-gradient(2px 2px at 260px 100px,#fff,transparent),
+ radial-gradient(1px 1px at 350px 280px,#bbaaff,transparent);
+ background-size:400px 350px;
+ animation:starMove 90s linear infinite;
+}
+.stars2{opacity:.35;background-size:250px 270px;animation-duration:140s}
+@keyframes starMove{to{transform:translate(-200px,-250px)}}
+.nebula{
+ position:absolute;width:700px;height:500px;left:50%;top:15%;
+ transform:translateX(-50%);
+ background:radial-gradient(ellipse,#3545a044,transparent 70%);
+ filter:blur(35px);
+}
+nav{
+ position:sticky;top:0;z-index:5;padding:15px 5%;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+ flex-wrap:wrap;background:#070b1bdc;
+ backdrop-filter:blur(18px);border-bottom:1px solid #849cff30;
+ box-shadow:0 8px 25px #0005;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;
+ color:#c6d8ff;text-shadow:0 0 18px #5e9dff}
+.logo span{color:#b18bff}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{
+ text-decoration:none;color:#dce5ff;font-size:13px;font-weight:bold;
+ padding:11px 15px;border:1px solid #7894e044;border-radius:12px;
+ background:linear-gradient(135deg,#18264b99,#35205266);
+ transition:.3s;
+}
+.nav-links a:hover{
+ color:white;transform:translateY(-3px);
+ border-color:#9d8aff;
+ box-shadow:0 0 18px #806cff66;
+ background:linear-gradient(120deg,#3159a8,#7045a8);
+}
+.hero{
+ max-width:1200px;margin:auto;padding:65px 6% 35px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:30px;min-height:420px;
+}
+.hero-content{max-width:570px}
+.tag{color:#a993ff;letter-spacing:4px;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(38px,6vw,68px);margin:20px 0;line-height:1.08}
+.hero h1 span{
+ background:linear-gradient(90deg,#65baff,#c29aff);
+ -webkit-background-clip:text;color:transparent;
+}
+.hero-content p{color:#bac8eb;line-height:1.8;font-size:16px}
+.btn{
+ display:inline-block;margin-top:25px;padding:14px 23px;
+ border-radius:12px;text-decoration:none;color:white;font-weight:bold;
+ background:linear-gradient(110deg,#326ed0,#8652c7);
+ box-shadow:0 0 22px #675aff55;transition:.3s;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 30px #8a70ff99}
+.blackhole-area{
+ position:relative;width:330px;height:330px;flex-shrink:0;
+ display:grid;place-items:center;
+}
+.halo{
+ position:absolute;width:280px;height:280px;border-radius:50%;
+ background:radial-gradient(circle,transparent 35%,#5c65ff22 58%,transparent 70%);
+ box-shadow:0 0 65px #575dff55;
+ animation:pulse 4s ease-in-out infinite;
+}
+.accretion{
+ position:absolute;width:310px;height:115px;border-radius:50%;
+ border:15px solid transparent;border-top-color:#8e72ff;
+ border-bottom-color:#36a8ff;transform:rotate(-25deg);
+ filter:drop-shadow(0 0 13px #6b8aff);
+ animation:spin 12s linear infinite;
+}
+.accretion.two{
+ width:270px;height:85px;border-width:8px;
+ transform:rotate(25deg);border-top-color:#36baff;
+ border-bottom-color:#a45dff;animation-direction:reverse;
+}
+.blackhole{
+ width:145px;height:145px;border-radius:50%;
+ background:radial-gradient(circle,#000 45%,#08091b 67%,transparent 72%);
+ box-shadow:0 0 35px #111b56;
+ z-index:1;
+}
+@keyframes spin{to{transform:rotate(335deg)}}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.6}}
+.section-heading{text-align:center;margin:35px 15px}
+.section-heading h2{font-size:clamp(24px,4vw,35px);color:#dce5ff}
+.section-heading p{color:#9daed7;margin-top:10px;font-size:14px}
+.container{max-width:1200px;margin:auto;padding:0 20px}
+.cards{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
+ gap:19px;margin:25px 0 55px;
+}
+.portal{
+ position:relative;min-height:205px;overflow:hidden;
+ display:flex;flex-direction:column;justify-content:center;
+ padding:24px;border-radius:20px;text-decoration:none;color:white;
+ background:linear-gradient(145deg,#192a50dd,#17112ddd);
+ border:1px solid #849bdf55;
+ box-shadow:0 12px 28px #0006,inset 0 1px #ffffff20;
+ transition:.35s;
+}
+.portal:before{
+ content:"";position:absolute;width:170px;height:170px;
+ right:-65px;top:-65px;border-radius:50%;
+ background:radial-gradient(circle,#7c8dff55,transparent 70%);
+ transition:.4s;
+}
+.portal:hover{
+ transform:translateY(-9px) scale(1.02);
+ border-color:#a88cff;
+ box-shadow:0 18px 35px #0008,0 0 25px #796cff55;
+}
+.portal:hover:before{transform:scale(1.7)}
+.portal-icon{
+ width:55px;height:55px;border-radius:16px;
+ display:grid;place-items:center;font-size:29px;
+ background:linear-gradient(140deg,#345da5,#7447a2);
+ box-shadow:0 0 22px #766bff55;margin-bottom:18px;
+}
+.portal h3{font-size:19px;margin-bottom:8px}
+.portal p{font-size:13px;line-height:1.6;color:#b6c5e9}
+.portal .go{margin-top:15px;color:#aebeff;font-size:13px;font-weight:bold}
+.dashboard{
+ padding:30px;border-radius:23px;
+ background:linear-gradient(135deg,#101b3be8,#24173de8);
+ border:1px solid #8299e355;
+ box-shadow:0 15px 40px #0007,inset 0 1px #ffffff20;
+ margin-bottom:50px;
+}
+.dashboard-heading{text-align:center;margin-bottom:30px}
+.dashboard-heading h2{color:#d8ddff;letter-spacing:1px}
+.dashboard-heading p{color:#9cadd4;font-size:13px;margin-top:8px}
+.progress-main{display:flex;align-items:center;justify-content:center;gap:45px;flex-wrap:wrap}
+.progress-circle{
+ width:175px;height:175px;border-radius:50%;
+ display:grid;place-items:center;
+ background:conic-gradient(#8c72ff 0%,#42baff 0%,#26345a 0%);
+ position:relative;transition:background .4s;
+}
+.progress-circle:before{
+ content:"";position:absolute;inset:12px;background:#111a37;border-radius:50%;
+}
+.circle-text{position:relative;text-align:center}
+.circle-text strong{display:block;font-size:37px;color:#fff}
+.circle-text small{font-size:10px;letter-spacing:2px;color:#aab9e5}
+.progress-info{max-width:430px}
+.progress-info h3{font-size:23px;margin-bottom:12px}
+.progress-info p{color:#b5c3e5;line-height:1.7;font-size:14px}
+.level{margin-top:15px;color:#c6a5ff;font-weight:bold}
+.progress-list{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;
+}
+.progress-item{padding:16px;border-radius:14px;background:#ffffff0b;border:1px solid #8299e333}
+.progress-item label{font-size:12px;color:#cbd5f4}
+.progress-item strong{display:block;margin:10px 0;font-size:20px}
+.bar{height:7px;border-radius:10px;background:#293456;overflow:hidden}
+.bar span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#4baaff,#a27aff);border-radius:10px;transition:.4s}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;justify-content:center}
+.actions button{
+ padding:11px 16px;border-radius:10px;border:1px solid #788dce66;
+ background:#263663;color:white;cursor:pointer;font-weight:bold;
+}
+.actions button:hover{background:#6249a4}
+footer{text-align:center;padding:28px 15px;color:#8292ba;border-top:1px solid #ffffff15;font-size:13px}
+@media(max-width:750px){
+ nav{justify-content:center}
+ .nav-links{justify-content:center}
+ .hero{flex-direction:column;text-align:center;padding-top:45px;min-height:auto}
+ .blackhole-area{transform:scale(.85);margin:-5px 0}
+ .progress-list{grid-template-columns:repeat(2,1fr)}
+ .dashboard{padding:22px 15px}
+ .progress-main{gap:25px;text-align:center}
+}
+@media(max-width:400px){
+ .blackhole-area{transform:scale(.72);margin:-35px 0}
+ .logo{font-size:19px}
+ .progress-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="space">
+ <div class="stars"></div><div class="stars2"></div><div class="nebula"></div>
+</div>
+
+<nav>
+ <div class="logo">✦ UJJWAL<span>VERSE</span></div>
+ <div class="nav-links">
+  <a href="index.html">⌂ Home</a>
+  <a href="study.html">▤ Study</a>
+  <a href="quiz.html">✧ Quiz</a>
+  <a href="knowledge.html">◈ Knowledge</a>
+  <a href="science.html">⚛ Science</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="tag">✦ ENTER THE MULTIVERSE</div>
+  <h1>Explore The <span>Universe</span></h1>
+  <p>Welcome to UJJWALVERSE — a futuristic world of learning, science, knowledge and discovery. Explore new dimensions and unlock your potential.</p>
+  <a href="knowledge.html" class="btn">Explore Universe ↗</a>
+ </div>
+ <div class="blackhole-area">
+  <div class="halo"></div>
+  <div class="accretion"></div>
+  <div class="accretion two"></div>
+  <div class="blackhole"></div>
+ </div>
+</section>
+
+<div class="section-heading">
+ <h2>✦ Explore Your Universe</h2>
+ <p>Choose your destination and begin your journey</p>
+</div>
+
+<main class="container">
+ <div class="cards">
+  <a class="portal" href="index.html">
+   <div class="portal-icon">🏠</div><h3>Home</h3>
+   <p>Your central command for the UJJWALVERSE learning journey.</p>
+   <div class="go">Visit Home →</div>
+  </a>
+  <a class="portal" href="study.html">
+   <div class="portal-icon">📚</div><h3>Study Zone</h3>
+   <p>Explore classes, notes, learning resources and study material.</p>
+   <div class="go">Start Studying →</div>
+  </a>
+  <a class="portal" href="quiz.html">
+   <div class="portal-icon">🧠</div><h3>Quiz Zone</h3>
+   <p>Test your knowledge with exciting quiz missions.</p>
+   <div class="go">Start Quiz →</div>
+  </a>
+  <a class="portal" href="knowledge.html">
+   <div class="portal-icon">🌍</div><h3>Knowledge Hub</h3>
+   <p>Discover fascinating facts about our world and beyond.</p>
+   <div class="go">Discover More →</div>
+  </a>
+  <a class="portal" href="science.html">
+   <div class="portal-icon">🔬</div><h3>Science Universe</h3>
+   <p>Explore physics, chemistry, biology, space and technology.</p>
+   <div class="go">Explore Science →</div>
+  </a>
+ </div>
+
+ <section class="dashboard">
+  <div class="dashboard-heading">
+   <h2>✦ MY LEARNING JOURNEY</h2>
+   <p>Track your progress across the UJJWALVERSE</p>
+  </div>
+  <div class="progress-main">
+   <div class="progress-circle" id="mainCircle">
+    <div class="circle-text"><strong id="totalPercent">0%</strong><small>COMPLETED</small></div>
+   </div>
+   <div class="progress-info">
+    <h3>Cosmic Explorer</h3>
+    <p>Every lesson you complete takes you one step closer to mastering your universe. Keep learning and keep discovering!</p>
+    <div class="level" id="level">🌟 Explorer Level 1</div>
+   </div>
+  </div>
+
+  <div class="progress-list">
+   <div class="progress-item"><label>📚 Study Progress</label><strong id="studyValue">0%</strong><div class="bar"><span id="studyBar"></span></div></div>
+   <div class="progress-item"><label>🧠 Quiz Progress</label><strong id="quizValue">0%</strong><div class="bar"><span id="quizBar"></span></div></div>
+   <div class="progress-item"><label>🌍 Knowledge Progress</label><strong id="knowledgeValue">0%</strong><div class="bar"><span id="knowledgeBar"></span></div></div>
+   <div class="progress-item"><label>🔬 Science Progress</label><strong id="scienceValue">0%</strong><div class="bar"><span id="scienceBar"></span></div></div>
+  </div>
+  <div class="actions">
+   <button onclick="complete('study')">+ Study</button>
+   <button onclick="complete('quiz')">+ Quiz</button>
+   <button onclick="complete('knowledge')">+ Knowledge</button>
+   <button onclick="complete('science')">+ Science</button>
+   <button onclick="resetProgress()">Reset Progress</button>
+  </div>
+ </section>
+</main>
+
+<footer>© 2026 UJJWALVERSE · Explore. Learn. Discover.</footer>
+
+<script>
+const defaultProgress={study:0,quiz:0,knowledge:0,science:0};
+let progress;
+
+try{
+ const saved=JSON.parse(localStorage.getItem("ujjwalverse_progress"));
+ progress={...defaultProgress,...(saved&&typeof saved==="object"?saved:{})};
+ Object.keys(defaultProgress).forEach(k=>{
+  progress[k]=Math.max(0,Math.min(100,Number(progress[k])||0));
+ });
+}catch(e){progress={...defaultProgress}}
+
+function saveProgress(){
+ localStorage.setItem("ujjwalverse_progress",JSON.stringify(progress));
+}
+
+function updateDashboard(){
+ const values=Object.values(progress);
+ const total=Math.round(values.reduce((a,b)=>a+b,0)/4);
+ document.getElementById("totalPercent").textContent=total+"%";
+ document.getElementById("mainCircle").style.background=
+  `conic-gradient(#8c72ff 0%,#42baff ${total}%,#26345a ${total}%)`;
+
+ Object.keys(progress).forEach(k=>{
+  document.getElementById(k+"Value").textContent=progress[k]+"%";
+  document.getElementById(k+"Bar").style.width=progress[k]+"%";
+ });
+
+ let level="🌟 Explorer Level 1";
+ if(total>=25)level="🚀 Explorer Level 2";
+ if(total>=50)level="🌌 Galaxy Explorer Level 3";
+ if(total>=75)level="💫 Master Explorer Level 4";
+ if(total===100)level="👑 Cosmic Master";
+ document.getElementById("level").textContent=level;
+}
+
+function complete(section){
+ if(!Object.prototype.hasOwnProperty.call(progress,section))return;
+ progress[section]=Math.min(100,progress[section]+10);
+ saveProgress();
+ updateDashboard();
+}
+
+function resetProgress(){
+ if(!confirm("Are you sure you want to reset all progress?"))return;
+ progress={...defaultProgress};
+ saveProgress();
+ updateDashboard();
+}
+updateDashboard();
+</script>
+</body>
+</html>
