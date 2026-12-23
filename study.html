@@ -1,0 +1,864 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UJJWALVERSE | Class 11 Study Zone</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  color:#f4f5ff;
+  background:
+    radial-gradient(circle at 15% 15%,#25205c 0,transparent 35%),
+    radial-gradient(circle at 85% 55%,#172d61 0,transparent 35%),
+    linear-gradient(145deg,#030714,#090d25 55%,#08051c);
+  min-height:100vh;
+}
+header{
+  padding:22px 5%;
+  border-bottom:1px solid #ffffff22;
+  background:#05091acc;
+  position:sticky;
+  top:0;
+  z-index:5;
+  backdrop-filter:blur(12px);
+}
+.logo{font-size:27px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#55eaff}
+nav{display:flex;gap:17px;flex-wrap:wrap;margin-top:15px}
+nav a{color:#cbd5ff;text-decoration:none;font-size:14px}
+nav a:hover{color:#55eaff}
+main{width:92%;max-width:1050px;margin:30px auto 60px}
+.hero{
+  padding:28px 22px;
+  border:1px solid #ffffff25;
+  border-radius:22px;
+  background:linear-gradient(135deg,#172b58bb,#291b52aa);
+  box-shadow:0 15px 45px #0007;
+  margin-bottom:25px;
+}
+h1{font-size:29px;margin:0 0 12px}
+h2{font-size:23px;margin:12px 0}
+p{line-height:1.7;color:#c6d0ed}
+.section{margin:28px 0}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card{
+  text-align:left;
+  color:#fff;
+  padding:22px;
+  border-radius:19px;
+  border:1px solid #8caaff44;
+  background:linear-gradient(145deg,#1c3159dd,#171634ee);
+  box-shadow:0 12px 28px #0005;
+  cursor:pointer;
+  transition:.2s;
+  width:100%;
+}
+.card:hover{transform:translateY(-4px);border-color:#62eaff}
+.card .emoji{font-size:30px}
+.card h3{font-size:19px;margin:12px 0 7px}
+.card p{font-size:14px;margin:5px 0}
+.tag{color:#69eaff;font-size:12px;margin-top:12px;display:block}
+button{font-family:inherit}
+.action{
+  border:0;
+  border-radius:12px;
+  padding:12px 17px;
+  margin:5px 5px 5px 0;
+  color:#061126;
+  background:linear-gradient(100deg,#5ceaff,#a4a0ff);
+  font-weight:bold;
+  cursor:pointer;
+}
+.action.secondary{
+  color:#e8edff;
+  background:#ffffff18;
+  border:1px solid #ffffff44;
+}
+input{
+  width:100%;
+  padding:14px;
+  margin:12px 0;
+  border-radius:12px;
+  border:1px solid #8caaff55;
+  background:#0a1430;
+  color:white;
+  font-size:16px;
+}
+.panel{
+  padding:22px;
+  border:1px solid #ffffff28;
+  border-radius:18px;
+  background:#101a37e8;
+  margin-top:18px;
+}
+.hidden{display:none!important}
+.breadcrumb{color:#76eaff;font-size:13px;margin-bottom:12px}
+.note h2{color:#7beaff}
+.note h3{color:#c5c4ff;margin-top:25px}
+.note li{line-height:1.8;margin:6px 0}
+.note p{line-height:1.9}
+.notice{
+  padding:15px;
+  border-left:4px solid #66dcff;
+  background:#172c4c;
+  border-radius:8px;
+  margin:15px 0;
+}
+footer{
+  text-align:center;
+  color:#9caad0;
+  padding:25px;
+  border-top:1px solid #ffffff22;
+}
+@media(max-width:500px){
+  h1{font-size:24px}
+  .hero{padding:22px 17px}
+  main{width:94%}
+}
+@media print{
+  body{background:white!important;color:black!important}
+  header,footer,.no-print{display:none!important}
+  main{width:100%;margin:0}
+  .panel,.hero{background:white!important;color:black!important;border:0;box-shadow:none}
+  p,.note p,.note li{color:black!important}
+  .note h2,.note h3{color:#111!important}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">UJJWAL<span>VERSE</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="study.html">Study Zone</a>
+    <a href="quiz.html">Quiz</a>
+    <a href="knowledge.html">Knowledge</a>
+    <a href="science.html">Science</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>🚀 Class 11 Study Zone</h1>
+    <p>Explore. Learn. Discover.</p>
+    <p>अपना Stream चुनें, Subject खोलें और Chapter-wise पढ़ाई शुरू करें।</p>
+    <div class="notice">
+      अपने स्कूल में लिए गए subject combination के अनुसार विषय चुनें।
+      Chapter सूची एक शुरुआती अध्ययन सूची है; अपने वर्तमान स्कूल syllabus से मिलान जरूर करें।
+    </div>
+  </section>
+
+  <section id="streamPage" class="section">
+    <h2>अपना Stream चुनें</h2>
+    <p>सबसे पहले अपना विषय समूह चुनिए।</p>
+    <div class="grid" id="streamGrid"></div>
+  </section>
+
+  <section id="subjectPage" class="section hidden">
+    <div class="breadcrumb" id="subjectCrumb"></div>
+    <h2 id="subjectHeading">Subjects</h2>
+    <button class="action secondary" id="backStreams">← Streams</button>
+    <input id="subjectSearch" placeholder="Subject खोजें...">
+    <div class="grid" id="subjectGrid"></div>
+    <p id="noSubjects" class="hidden">इस Stream में Subject नहीं मिला।</p>
+  </section>
+
+  <section id="chapterPage" class="section hidden">
+    <div class="breadcrumb" id="chapterCrumb"></div>
+    <h2 id="chapterHeading">Chapters</h2>
+    <button class="action secondary" id="backSubjects">← Subjects</button>
+    <input id="chapterSearch" placeholder="Chapter खोजें...">
+    <div class="grid" id="chapterGrid"></div>
+    <p id="noChapters" class="hidden">इस Subject में Chapter नहीं मिला।</p>
+  </section>
+
+  <section id="readerPage" class="section hidden">
+    <div class="breadcrumb" id="readerCrumb"></div>
+    <div class="panel note">
+      <div class="no-print">
+        <button class="action secondary" id="backChapters">← Chapters</button>
+        <button class="action" id="pdfButton">Download / Save PDF</button>
+        <button class="action secondary" id="bookButton">Bihar Textbook</button>
+      </div>
+      <div id="noteContent"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  UJJWALVERSE — Explore. Learn. Discover.
+</footer>
+
+<script>
+// ======================================
+// ALL STREAMS
+// ======================================
+
+const STREAMS = [
+  {key:"Science PCM",name:"Science PCM",icon:"🔬",desc:"Physics, Chemistry, Mathematics"},
+  {key:"Science PCB",name:"Science PCB",icon:"🧬",desc:"Physics, Chemistry, Biology"},
+  {key:"Commerce",name:"Commerce",icon:"💼",desc:"Accounts, Business, Economics"},
+  {key:"Arts",name:"Arts / Humanities",icon:"🏛️",desc:"History, Geography, Humanities"},
+  {key:"Languages",name:"Language Subjects",icon:"📖",desc:"Hindi, English, Urdu, Sanskrit"},
+  {key:"Common",name:"Common Subjects",icon:"🌍",desc:"General and environmental studies"}
+];
+
+// ======================================
+// SUBJECTS
+// ======================================
+
+const SUBJECTS = {
+  "Science PCM":[
+    "Physics","Chemistry","Mathematics","English","Hindi"
+  ],
+  "Science PCB":[
+    "Physics","Chemistry","Biology","English","Hindi"
+  ],
+  "Commerce":[
+    "Accountancy","Business Studies","Economics","Mathematics","English","Hindi"
+  ],
+  "Arts":[
+    "History","Geography","Political Science","Sociology","Psychology","Economics","English","Hindi"
+  ],
+  "Languages":[
+    "Hindi","English","Urdu","Sanskrit"
+  ],
+  "Common":[
+    "Environmental Studies","General Studies","English","Hindi"
+  ]
+};
+
+// ======================================
+// SUBJECT ICONS
+// ======================================
+
+const SUBJECT_ICONS = {
+  "Physics":"⚛️",
+  "Chemistry":"🧪",
+  "Mathematics":"📐",
+  "Biology":"🧬",
+  "Accountancy":"🧾",
+  "Business Studies":"💼",
+  "Economics":"📊",
+  "History":"🏛️",
+  "Geography":"🌍",
+  "Political Science":"⚖️",
+  "Sociology":"👥",
+  "Psychology":"🧠",
+  "English":"🔤",
+  "Hindi":"📖",
+  "Urdu":"🌙",
+  "Sanskrit":"🕉️",
+  "Environmental Studies":"🌱",
+  "General Studies":"📚"
+};
+
+// ======================================
+// CHAPTERS
+// ======================================
+
+const CHAPTERS = {
+  "Physics":[
+    "Units and Measurements",
+    "Motion in a Straight Line",
+    "Motion in a Plane",
+    "Laws of Motion",
+    "Work, Energy and Power",
+    "System of Particles and Rotational Motion",
+    "Gravitation",
+    "Mechanical Properties of Solids",
+    "Mechanical Properties of Fluids",
+    "Thermal Properties of Matter",
+    "Thermodynamics",
+    "Kinetic Theory",
+    "Oscillations",
+    "Waves"
+  ],
+  "Chemistry":[
+    "Some Basic Concepts of Chemistry",
+    "Structure of Atom",
+    "Classification of Elements",
+    "Chemical Bonding",
+    "Chemical Thermodynamics",
+    "Equilibrium",
+    "Redox Reactions",
+    "Organic Chemistry: Basic Principles",
+    "Hydrocarbons"
+  ],
+  "Mathematics":[
+    "Sets",
+    "Relations and Functions",
+    "Trigonometric Functions",
+    "Complex Numbers",
+    "Linear Inequalities",
+    "Permutations and Combinations",
+    "Binomial Theorem",
+    "Sequences and Series",
+    "Straight Lines",
+    "Conic Sections",
+    "Introduction to Three Dimensional Geometry",
+    "Limits and Derivatives",
+    "Statistics",
+    "Probability"
+  ],
+  "Biology":[
+    "The Living World",
+    "Biological Classification",
+    "Plant Kingdom",
+    "Animal Kingdom",
+    "Morphology of Flowering Plants",
+    "Anatomy of Flowering Plants",
+    "Structural Organisation in Animals",
+    "Cell: The Unit of Life",
+    "Biomolecules",
+    "Cell Cycle and Cell Division",
+    "Photosynthesis in Higher Plants",
+    "Respiration in Plants",
+    "Plant Growth and Development",
+    "Breathing and Exchange of Gases",
+    "Body Fluids and Circulation",
+    "Excretory Products and Their Elimination",
+    "Locomotion and Movement",
+    "Neural Control and Coordination",
+    "Chemical Coordination and Integration"
+  ],
+  "Accountancy":[
+    "Introduction to Accounting",
+    "Basic Accounting Terms",
+    "Theory Base of Accounting",
+    "Recording of Transactions",
+    "Bank Reconciliation Statement",
+    "Trial Balance and Rectification of Errors",
+    "Depreciation",
+    "Provisions and Reserves",
+    "Bills of Exchange",
+    "Financial Statements"
+  ],
+  "Business Studies":[
+    "Nature and Purpose of Business",
+    "Forms of Business Organisation",
+    "Public, Private and Global Enterprises",
+    "Business Services",
+    "Emerging Modes of Business",
+    "Social Responsibilities of Business",
+    "Formation of a Company",
+    "Sources of Business Finance",
+    "Small Business",
+    "Internal Trade",
+    "International Business"
+  ],
+  "Economics":[
+    "Introduction to Economics",
+    "Consumer's Equilibrium",
+    "Demand",
+    "Elasticity of Demand",
+    "Production Function",
+    "Cost",
+    "Revenue",
+    "Producer's Equilibrium",
+    "Supply",
+    "Introduction to Statistics",
+    "Collection of Data",
+    "Organisation of Data",
+    "Presentation of Data",
+    "Measures of Central Tendency"
+  ],
+  "History":[
+    "Writing and City Life",
+    "An Empire Across Three Continents",
+    "Nomadic Empires",
+    "The Three Orders",
+    "Changing Cultural Traditions",
+    "Displacing Indigenous Peoples",
+    "Paths to Modernisation"
+  ],
+  "Geography":[
+    "Geography as a Discipline",
+    "The Origin and Evolution of the Earth",
+    "Interior of the Earth",
+    "Distribution of Oceans and Continents",
+    "Minerals and Rocks",
+    "Geomorphic Processes",
+    "Landforms and Their Evolution",
+    "Composition and Structure of Atmosphere",
+    "Solar Radiation",
+    "Atmospheric Circulation",
+    "Water in the Atmosphere",
+    "World Climate and Climate Change"
+  ],
+  "Political Science":[
+    "Constitution: Why and How?",
+    "Rights in the Indian Constitution",
+    "Election and Representation",
+    "Executive",
+    "Legislature",
+    "Judiciary",
+    "Federalism",
+    "Local Governments",
+    "Constitution as a Living Document"
+  ],
+  "Sociology":[
+    "Sociology and Society",
+    "Terms, Concepts and Their Use in Sociology",
+    "Understanding Social Institutions",
+    "Culture and Socialisation",
+    "Doing Sociology: Research Methods"
+  ],
+  "Psychology":[
+    "What is Psychology?",
+    "Methods of Enquiry in Psychology",
+    "The Bases of Human Behaviour",
+    "Human Development",
+    "Sensory, Attentional and Perceptual Processes",
+    "Learning",
+    "Human Memory",
+    "Thinking",
+    "Motivation and Emotion"
+  ],
+  "English":[
+    "Reading Comprehension",
+    "Writing Skills",
+    "Grammar",
+    "Literature",
+    "Vocabulary and Communication"
+  ],
+  "Hindi":[
+    "गद्य अध्ययन",
+    "पद्य अध्ययन",
+    "काव्य परिचय",
+    "व्याकरण",
+    "लेखन कौशल"
+  ],
+  "Urdu":[
+    "गद्य",
+    "पद्य",
+    "व्याकरण",
+    "लेखन कौशल"
+  ],
+  "Sanskrit":[
+    "गद्य एवं पद्य",
+    "शब्द रूप",
+    "धातु रूप",
+    "संधि एवं समास",
+    "अनुवाद"
+  ],
+  "Environmental Studies":[
+    "पर्यावरण का परिचय",
+    "प्राकृतिक संसाधन",
+    "पारिस्थितिकी तंत्र",
+    "जैव विविधता",
+    "प्रदूषण और संरक्षण"
+  ],
+  "General Studies":[
+    "भारत का परिचय",
+    "भारतीय संविधान का परिचय",
+    "सामान्य विज्ञान",
+    "पर्यावरण और समाज",
+    "समसामयिक जागरूकता"
+  ]
+};
+
+// ======================================
+// NOTES AVAILABLE IN THIS STARTER PACK
+// ======================================
+
+const NOTES = {
+  "Physics|Units and Measurements":`
+    <h2>Units and Measurements — मात्रक एवं मापन</h2>
+    <h3>1. भौतिक राशि (Physical Quantity)</h3>
+    <p>जिस राशि को मापा जा सकता है और जिसे संख्या तथा मात्रक के रूप में लिखा जा सकता है, उसे भौतिक राशि कहते हैं। उदाहरण: लंबाई, द्रव्यमान और समय।</p>
+    <h3>2. SI मात्रक (SI Units)</h3>
+    <p>SI पद्धति में लंबाई का मात्रक metre (m), द्रव्यमान का kilogram (kg) और समय का second (s) है।</p>
+    <h3>3. मूल राशियाँ</h3>
+    <ul><li>लंबाई — metre</li><li>द्रव्यमान — kilogram</li><li>समय — second</li><li>विद्युत धारा — ampere</li><li>ताप — kelvin</li></ul>
+    <h3>4. मापन में त्रुटि (Error)</h3>
+    <p>मापे गए मान और वास्तविक मान के अंतर को त्रुटि कहते हैं।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>भौतिक राशि किसे कहते हैं?</li><li>SI पद्धति क्या है?</li><li>लंबाई और समय के SI मात्रक लिखिए।</li></ol>
+  `,
+  "Chemistry|Some Basic Concepts of Chemistry":`
+    <h2>Some Basic Concepts of Chemistry</h2>
+    <h3>1. रसायन विज्ञान (Chemistry)</h3>
+    <p>पदार्थ की संरचना, गुण, संघटन और उसमें होने वाले परिवर्तनों के अध्ययन को रसायन विज्ञान कहते हैं।</p>
+    <h3>2. पदार्थ (Matter)</h3>
+    <p>जिसका द्रव्यमान होता है और जो स्थान घेरता है, उसे पदार्थ कहते हैं।</p>
+    <h3>3. मोल (Mole)</h3>
+    <p>एक मोल में लगभग 6.022 × 10²³ कण होते हैं। इस संख्या को Avogadro constant कहते हैं।</p>
+    <h3>4. द्रव्यमान संरक्षण का नियम</h3>
+    <p>रासायनिक अभिक्रिया में कुल द्रव्यमान संरक्षित रहता है।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>रसायन विज्ञान की परिभाषा लिखिए।</li><li>मोल किसे कहते हैं?</li><li>Avogadro constant क्या है?</li></ol>
+  `,
+  "Mathematics|Sets":`
+    <h2>Sets — समुच्चय</h2>
+    <h3>1. समुच्चय (Set)</h3>
+    <p>स्पष्ट रूप से परिभाषित वस्तुओं के संग्रह को समुच्चय कहते हैं। उदाहरण: A = {1, 2, 3, 4}।</p>
+    <h3>2. सदस्य (Elements)</h3>
+    <p>समुच्चय में मौजूद वस्तुओं को उसके सदस्य कहते हैं। यदि 2, A का सदस्य है तो 2 ∈ A लिखते हैं।</p>
+    <h3>3. रिक्त समुच्चय</h3>
+    <p>जिस समुच्चय में कोई सदस्य नहीं होता, उसे रिक्त समुच्चय कहते हैं। इसे ∅ से दर्शाते हैं।</p>
+    <h3>4. उपसमुच्चय</h3>
+    <p>यदि A का प्रत्येक सदस्य B में मौजूद हो, तो A को B का उपसमुच्चय कहते हैं।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>समुच्चय की परिभाषा दीजिए।</li><li>रिक्त समुच्चय क्या है?</li><li>उपसमुच्चय का एक उदाहरण दीजिए।</li></ol>
+  `,
+  "Biology|The Living World":`
+    <h2>The Living World — जीव जगत</h2>
+    <h3>1. जीवों की विशेषताएँ</h3>
+    <p>जीवों में वृद्धि, प्रजनन, उपापचय (Metabolism) और पर्यावरण के प्रति प्रतिक्रिया जैसी विशेषताएँ पाई जाती हैं।</p>
+    <h3>2. वर्गीकरण (Classification)</h3>
+    <p>समानताओं और असमानताओं के आधार पर जीवों को अलग-अलग समूहों में व्यवस्थित करना वर्गीकरण कहलाता है।</p>
+    <h3>3. वर्गिकी (Taxonomy)</h3>
+    <p>जीवों की पहचान, नामकरण और वर्गीकरण के अध्ययन को वर्गिकी कहते हैं।</p>
+    <h3>4. द्विनाम पद्धति</h3>
+    <p>इस पद्धति में प्रत्येक जीव का वैज्ञानिक नाम दो शब्दों से बनता है—वंश (Genus) और जाति (Species)।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>वर्गिकी क्या है?</li><li>द्विनाम पद्धति किसे कहते हैं?</li><li>जीवों की कोई तीन विशेषताएँ लिखिए।</li></ol>
+  `,
+  "Accountancy|Introduction to Accounting":`
+    <h2>Introduction to Accounting — लेखांकन का परिचय</h2>
+    <h3>1. लेखांकन (Accounting)</h3>
+    <p>व्यापारिक लेन-देन को पहचानने, मापने, लिखने और उनका सार प्रस्तुत करने की प्रक्रिया लेखांकन कहलाती है।</p>
+    <h3>2. उद्देश्य</h3>
+    <ul><li>लेन-देन का व्यवस्थित रिकॉर्ड रखना।</li><li>लाभ या हानि का पता लगाना।</li><li>व्यवसाय की वित्तीय स्थिति जानना।</li></ul>
+    <h3>3. उपयोगकर्ता</h3>
+    <p>मालिक, प्रबंधक, निवेशक, बैंक और सरकार लेखांकन जानकारी का उपयोग करते हैं।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>लेखांकन की परिभाषा दीजिए।</li><li>लेखांकन के दो उद्देश्य लिखिए।</li><li>लेखांकन जानकारी के दो उपयोगकर्ता बताइए।</li></ol>
+  `,
+  "Business Studies|Nature and Purpose of Business":`
+    <h2>Nature and Purpose of Business</h2>
+    <h3>1. व्यवसाय (Business)</h3>
+    <p>लाभ कमाने के उद्देश्य से वस्तुओं या सेवाओं के नियमित उत्पादन अथवा विनिमय की आर्थिक गतिविधि व्यवसाय कहलाती है।</p>
+    <h3>2. आर्थिक गतिविधियाँ</h3>
+    <p>व्यवसाय, पेशा (Profession) और रोजगार (Employment) आर्थिक गतिविधियों के प्रमुख रूप हैं।</p>
+    <h3>3. व्यवसाय के उद्देश्य</h3>
+    <ul><li>लाभ अर्जित करना।</li><li>ग्राहकों को वस्तुएँ और सेवाएँ देना।</li><li>रोजगार के अवसर पैदा करना।</li><li>समाज की आवश्यकताओं को पूरा करना।</li></ul>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>व्यवसाय की परिभाषा दीजिए।</li><li>व्यवसाय के दो उद्देश्य लिखिए।</li><li>पेशा और रोजगार में अंतर बताइए।</li></ol>
+  `,
+  "Economics|Introduction to Economics":`
+    <h2>Introduction to Economics — अर्थशास्त्र का परिचय</h2>
+    <h3>1. अर्थशास्त्र (Economics)</h3>
+    <p>अर्थशास्त्र में सीमित संसाधनों और असीमित आवश्यकताओं के बीच चुनाव का अध्ययन किया जाता है।</p>
+    <h3>2. दुर्लभता (Scarcity)</h3>
+    <p>जब संसाधन आवश्यकताओं की तुलना में सीमित होते हैं, तो उसे दुर्लभता कहते हैं।</p>
+    <h3>3. अवसर लागत (Opportunity Cost)</h3>
+    <p>एक विकल्प चुनने पर छोड़े गए अगले सर्वोत्तम विकल्प का मूल्य अवसर लागत कहलाता है।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>अर्थशास्त्र का अर्थ लिखिए।</li><li>दुर्लभता क्या है?</li><li>अवसर लागत को उदाहरण सहित समझाइए।</li></ol>
+  `,
+  "History|Writing and City Life":`
+    <h2>Writing and City Life — लेखन कला और नगरीय जीवन</h2>
+    <h3>1. प्रारंभिक नगर</h3>
+    <p>प्राचीन मेसोपोटामिया में नगरों का विकास कृषि, व्यापार और शिल्प गतिविधियों से जुड़ा था।</p>
+    <h3>2. लेखन का विकास</h3>
+    <p>लेखन का उपयोग व्यापार, प्रशासन और वस्तुओं के रिकॉर्ड रखने में किया जाता था।</p>
+    <h3>3. नगरीय जीवन</h3>
+    <p>नगरों में विभिन्न पेशों, व्यापारियों और शिल्पकारों की भूमिका महत्वपूर्ण थी।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>मेसोपोटामिया कहाँ स्थित था?</li><li>लेखन का उपयोग किन कार्यों में होता था?</li><li>नगरों के विकास के दो कारण लिखिए।</li></ol>
+  `,
+  "Geography|Geography as a Discipline":`
+    <h2>Geography as a Discipline — एक विषय के रूप में भूगोल</h2>
+    <h3>1. भूगोल (Geography)</h3>
+    <p>पृथ्वी की सतह, प्राकृतिक वातावरण और मानव गतिविधियों के स्थानिक संबंधों का अध्ययन भूगोल कहलाता है।</p>
+    <h3>2. भूगोल की शाखाएँ</h3>
+    <ul><li>भौतिक भूगोल (Physical Geography)</li><li>मानव भूगोल (Human Geography)</li><li>आर्थिक भूगोल (Economic Geography)</li></ul>
+    <h3>3. भूगोल का महत्व</h3>
+    <p>यह हमें पृथ्वी, जलवायु, संसाधनों, जनसंख्या और मानव-पर्यावरण संबंधों को समझने में मदद करता है।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>भूगोल की परिभाषा लिखिए।</li><li>भूगोल की दो शाखाएँ बताइए।</li><li>भूगोल का महत्व लिखिए।</li></ol>
+  `,
+  "Political Science|Constitution: Why and How?":`
+    <h2>Constitution: Why and How? — संविधान क्यों और कैसे?</h2>
+    <h3>1. संविधान (Constitution)</h3>
+    <p>संविधान देश के शासन, संस्थाओं, अधिकारों और कर्तव्यों से जुड़े मूल नियमों का संग्रह है।</p>
+    <h3>2. संविधान की आवश्यकता</h3>
+    <ul><li>शासन की शक्तियों को निर्धारित करना।</li><li>नागरिकों के अधिकारों की रक्षा करना।</li><li>सरकारी संस्थाओं के कार्य तय करना।</li></ul>
+    <h3>3. भारतीय संविधान</h3>
+    <p>भारतीय संविधान देश की शासन व्यवस्था का सर्वोच्च कानूनी आधार है।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol><li>संविधान किसे कहते हैं?</li><li>संविधान की आवश्यकता क्यों है?</li><li>संविधान के दो कार्य लिखिए।</li></ol>
+  `,
+    "Sociology|Sociology and Society":`
+    <h2>Sociology and Society — समाजशास्त्र और समाज</h2>
+
+    <h3>1. समाजशास्त्र (Sociology)</h3>
+    <p>समाज, सामाजिक संबंधों और सामाजिक संस्थाओं के व्यवस्थित अध्ययन को समाजशास्त्र कहते हैं।</p>
+
+    <h3>2. समाज (Society)</h3>
+    <p>समाज लोगों के बीच बने सामाजिक संबंधों और परस्पर क्रियाओं की व्यवस्था है।</p>
+
+    <h3>3. सामाजिक संस्थाएँ</h3>
+    <p>परिवार, शिक्षा, धर्म और अर्थव्यवस्था सामाजिक संस्थाओं के उदाहरण हैं।</p>
+
+    <h3>4. सामाजिक संबंध</h3>
+    <p>व्यक्तियों और समूहों के बीच बनने वाले संबंध सामाजिक संबंध कहलाते हैं।</p>
+
+    <h3>अभ्यास प्रश्न</h3>
+    <ol>
+      <li>समाजशास्त्र की परिभाषा लिखिए।</li>
+      <li>समाज क्या है?</li>
+      <li>दो सामाजिक संस्थाओं के नाम लिखिए।</li>
+    </ol>
+  `,  "Psychology|What is Psychology?":`
+    <h2>What is Psychology? — मनोविज्ञान क्या है?</h2>
+    <h3>1. मनोविज्ञान (Psychology)</h3>
+    <p>मनोविज्ञान व्यवहार और मानसिक प्रक्रियाओं का वैज्ञानिक अध्ययन है।</p>
+    <h3>2. व्यवहार (Behaviour)</h3>
+    <p>व्यक्ति की क्रियाओं और प्रतिक्रियाओं को व्यवहार कहते हैं।</p>
+    <h3>3. मानसिक प्रक्रियाएँ</h3>
+    <p>सोचना, स्मृति, ध्यान, सीखना और भावना मानसिक प्रक्रियाओं के उदाहरण हैं।</p>
+    <h3>अभ्यास प्रश्न</h3>
+    <ol>
+      <li>मनोविज्ञान की परिभाषा लिखिए।</li>
+      <li>व्यवहार क्या है?</li>
+      <li>दो मानसिक प्रक्रियाओं के नाम लिखिए।</li>
+    </ol>
+  `
+};
+
+// APP STATE
+let currentStream = "";
+let currentSubject = "";
+let currentChapters = [];
+
+const get = id => document.getElementById(id);
+
+function show(id) {
+  get(id).classList.remove("hidden");
+}
+
+function hide(id) {
+  get(id).classList.add("hidden");
+}
+
+function scrollToPage(id) {
+  get(id).scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// STREAMS
+function renderStreams() {
+  const grid = get("streamGrid");
+  grid.innerHTML = "";
+
+  STREAMS.forEach(stream => {
+    const card = document.createElement("button");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="emoji">${stream.icon}</div>
+      <h3>${stream.name}</h3>
+      <p>${stream.desc}</p>
+      <span class="tag">EXPLORE →</span>
+    `;
+
+    card.addEventListener("click", () => {
+      openStream(stream.key, stream.name);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+// OPEN STREAM
+function openStream(key, name) {
+  currentStream = key;
+
+  hide("streamPage");
+  hide("chapterPage");
+  hide("readerPage");
+  show("subjectPage");
+
+  get("subjectHeading").textContent = name + " — Subjects";
+  get("subjectCrumb").textContent = "Class 11 / " + name;
+  get("subjectSearch").value = "";
+
+  renderSubjects();
+  scrollToPage("subjectPage");
+}
+
+// SUBJECTS
+function renderSubjects() {
+  const grid = get("subjectGrid");
+  grid.innerHTML = "";
+
+  const list = SUBJECTS[currentStream] || [];
+
+  list.forEach(subject => {
+    const card = document.createElement("button");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="emoji">${SUBJECT_ICONS[subject] || "📘"}</div>
+      <h3>${subject}</h3>
+      <p>Chapter-wise study material</p>
+      <span class="tag">VIEW CHAPTERS →</span>
+    `;
+
+    card.addEventListener("click", () => openSubject(subject));
+    grid.appendChild(card);
+  });
+
+  get("noSubjects").classList.toggle("hidden", list.length > 0);
+}
+
+// OPEN SUBJECT
+function openSubject(subject) {
+  currentSubject = subject;
+  currentChapters = CHAPTERS[subject] || [];
+
+  hide("subjectPage");
+  hide("readerPage");
+  show("chapterPage");
+
+  get("chapterHeading").textContent = subject + " — Chapters";
+  get("chapterCrumb").textContent =
+    "Class 11 / " + currentStream + " / " + subject;
+
+  get("chapterSearch").value = "";
+
+  renderChapters();
+  scrollToPage("chapterPage");
+}
+
+// CHAPTERS
+function renderChapters() {
+  const grid = get("chapterGrid");
+  grid.innerHTML = "";
+
+  currentChapters.forEach((chapter, index) => {
+    const card = document.createElement("button");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="emoji">📘</div>
+      <h3>${index + 1}. ${chapter}</h3>
+      <p>Open chapter notes and study guide</p>
+      <span class="tag">OPEN NOTES →</span>
+    `;
+
+    card.addEventListener("click", () => openChapter(chapter));
+    grid.appendChild(card);
+  });
+
+  get("noChapters").classList.toggle(
+    "hidden",
+    currentChapters.length > 0
+  );
+}
+
+// OPEN NOTES
+function openChapter(chapter) {
+  hide("chapterPage");
+  show("readerPage");
+
+  get("readerCrumb").textContent =
+    "Class 11 / " + currentSubject + " / " + chapter;
+
+  const key = currentSubject + "|" + chapter;
+
+  let content = NOTES[key];
+
+  if (!content) {
+    content = `
+      <h2>${chapter}</h2>
+      <p>Class 11 | ${currentSubject}</p>
+
+      <div class="notice">
+        <strong>Starter Study Guide</strong>
+        <p>इस Chapter के विस्तृत Notes अभी उपलब्ध नहीं हैं। यह सामान्य अध्ययन मार्गदर्शिका है।</p>
+      </div>
+
+      <h3>पढ़ाई कैसे करें?</h3>
+      <ol>
+        <li>अपनी निर्धारित Textbook से Chapter पढ़ें।</li>
+        <li>महत्वपूर्ण परिभाषाएँ लिखें।</li>
+        <li>उदाहरण और अभ्यास प्रश्न हल करें।</li>
+        <li>पढ़े हुए Chapter की Revision करें।</li>
+      </ol>
+    `;
+  }
+
+  get("noteContent").innerHTML = content;
+  scrollToPage("readerPage");
+}
+
+// SEARCH SUBJECTS
+get("subjectSearch").addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+
+  document.querySelectorAll("#subjectGrid .card").forEach(card => {
+    card.classList.toggle(
+      "hidden",
+      !card.textContent.toLowerCase().includes(query)
+    );
+  });
+});
+
+// SEARCH CHAPTERS
+get("chapterSearch").addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+
+  document.querySelectorAll("#chapterGrid .card").forEach(card => {
+    card.classList.toggle(
+      "hidden",
+      !card.textContent.toLowerCase().includes(query)
+    );
+  });
+});
+
+// BACK BUTTONS
+get("backStreams").addEventListener("click", () => {
+  hide("subjectPage");
+  show("streamPage");
+  scrollToPage("streamPage");
+});
+
+get("backSubjects").addEventListener("click", () => {
+  hide("chapterPage");
+  show("subjectPage");
+  scrollToPage("subjectPage");
+});
+
+get("backChapters").addEventListener("click", () => {
+  hide("readerPage");
+  show("chapterPage");
+  scrollToPage("chapterPage");
+});
+
+// PDF
+get("pdfButton").addEventListener("click", () => {
+  window.print();
+});
+
+// TEXTBOOK
+get("bookButton").addEventListener("click", () => {
+  window.open(
+    "https://bstbpc.bihar.gov.in/books/11",
+    "_blank"
+  );
+});
+
+// START APP
+renderStreams();
+
+</script>
+</body>
+</html>
