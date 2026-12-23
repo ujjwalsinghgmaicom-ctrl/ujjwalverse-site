@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UJJWALVERSE | Science Universe</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;color:#fff;min-height:100vh;
+ background:radial-gradient(ellipse at 50% 35%,#17245a 0%,#090d25 48%,#02030c 100%);
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background-image:
+ radial-gradient(2px 2px at 20% 30%,white,transparent),
+ radial-gradient(1px 1px at 70% 20%,#a8c8ff,transparent),
+ radial-gradient(2px 2px at 85% 75%,white,transparent),
+ radial-gradient(1px 1px at 35% 85%,#c9a5ff,transparent),
+ radial-gradient(2px 2px at 55% 55%,white,transparent);
+ background-size:180px 180px;
+ animation:stars 25s linear infinite;
+}
+@keyframes stars{to{background-position:180px 180px}}
+header{
+ padding:22px 7%;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap;
+ border-bottom:1px solid #ffffff20;
+ background:#05081788;backdrop-filter:blur(12px);
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#b8caff}
+.logo span{color:#a98aff}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#cbd5ff;text-decoration:none;font-size:14px}
+nav a:hover{color:#b99aff}
+.hero{text-align:center;padding:48px 18px 20px}
+.eyebrow{color:#a99aff;letter-spacing:4px;font-size:12px}
+h1{
+ font-size:clamp(34px,7vw,62px);margin:14px 0;
+ background:linear-gradient(90deg,#fff,#91baff,#c49aff);
+ -webkit-background-clip:text;color:transparent;
+}
+.hero p{color:#b8c3e5;line-height:1.7;max-width:650px;margin:auto}
+.blackhole{
+ width:175px;height:175px;margin:30px auto 5px;border-radius:50%;
+ background:radial-gradient(circle,#000 35%,#08091c 48%,transparent 51%);
+ position:relative;filter:drop-shadow(0 0 25px #687bff);
+}
+.blackhole:before{
+ content:"";position:absolute;inset:12px;border-radius:50%;
+ border:12px solid transparent;
+ border-top-color:#8b7aff;border-bottom-color:#398cff;
+ transform:rotate(-25deg);filter:blur(3px);
+ animation:spin 5s linear infinite;
+}
+.blackhole:after{
+ content:"";position:absolute;inset:30px;border-radius:50%;
+ box-shadow:0 0 25px #718cff,0 0 55px #8055ff;
+}
+@keyframes spin{to{transform:rotate(335deg)}}
+.container{max-width:1200px;margin:25px auto;padding:0 18px}
+.search{
+ width:100%;padding:16px 20px;border-radius:15px;
+ background:#111a38;border:1px solid #6479ca66;
+ color:white;font-size:16px;outline:none;
+}
+.search:focus{border-color:#a68aff;box-shadow:0 0 18px #806bff55}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0 30px}
+.filter{
+ padding:10px 16px;border-radius:30px;border:1px solid #6878b866;
+ background:#111a38;color:#dce3ff;cursor:pointer;
+}
+.filter.active,.filter:hover{
+ background:linear-gradient(110deg,#385cbb,#7949b8);
+ border-color:#a99aff;color:white;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:20px}
+.card{
+ overflow:hidden;border-radius:19px;background:#101831;
+ border:1px solid #7889d044;
+ box-shadow:0 10px 30px #0005;
+ transition:.3s;cursor:pointer;
+}
+.card:hover{transform:translateY(-7px);border-color:#a18aff;box-shadow:0 12px 35px #6655bb44}
+.card img{width:100%;height:155px;object-fit:cover;display:block}
+.card-content{padding:17px}
+.tag{font-size:11px;color:#b69aff;text-transform:uppercase;letter-spacing:1.5px}
+.card h3{font-size:19px;margin:9px 0;color:#fff}
+.card p{font-size:13px;color:#b7c4e5;line-height:1.6}
+.explore{display:inline-block;margin-top:14px;color:#a9baff;font-size:13px}
+.empty{text-align:center;color:#c5c9e9;padding:40px;display:none}
+footer{text-align:center;padding:35px 15px;color:#8996bd;font-size:13px}
+.modal{
+ display:none;position:fixed;inset:0;background:#02030ddd;
+ z-index:10;align-items:center;justify-content:center;padding:18px;
+}
+.modal-box{
+ width:100%;max-width:570px;background:#111a38;
+ border:1px solid #8e83e9;border-radius:20px;padding:25px;
+ box-shadow:0 0 45px #6253c655;max-height:85vh;overflow:auto;
+}
+.modal-box h2{color:#c0b1ff;margin:12px 0}
+.modal-box p{color:#c3cbea;line-height:1.8;margin-top:12px}
+.close{
+ float:right;background:#392e66;border:0;color:white;
+ border-radius:9px;padding:8px 13px;cursor:pointer;
+}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav{justify-content:center}
+ .hero{padding-top:35px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">UJJWAL<span>VERSE</span></div>
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="study.html">Study Zone</a>
+  <a href="quiz.html">Quiz Zone</a>
+  <a href="knowledge.html">Knowledge Hub</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="eyebrow">THE WORLD OF DISCOVERY</div>
+ <h1>SCIENCE UNIVERSE</h1>
+ <p>Explore the mysteries of the universe, discover the laws of nature and unlock the secrets of science.</p>
+ <div class="blackhole"></div>
+</section>
+
+<main class="container">
+ <input class="search" id="search" type="search" placeholder="🔎 Search science topics...">
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty">No topics found. Try another search!</div>
+</main>
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <button class="close" id="close">✕ Close</button>
+  <div class="tag" id="modalCategory"></div>
+  <h2 id="modalTitle"></h2>
+  <p id="modalDescription"></p>
+ </div>
+</div>
+
+<footer>© 2026 UJJWALVERSE · Explore. Learn. Discover.</footer>
+
+<script>
+const topics=[
+{title:"The Solar System",category:"Space",image:"photo-1446776811953-b23d57bd21aa",desc:"Our Solar System contains the Sun, eight planets, dwarf planets, moons, asteroids and comets. The Sun's gravity keeps these objects in their paths."},
+{title:"Black Holes",category:"Space",image:"photo-1462331940025-496dfbfc7564",desc:"A black hole is a region of space where gravity is so strong that nothing, not even light, can escape from beyond its event horizon."},
+{title:"The Milky Way",category:"Space",image:"photo-1462331940025-496dfbfc7564",desc:"The Milky Way is the galaxy that contains our Solar System. It is a vast collection of stars, gas, dust and dark matter."},
+{title:"The Moon",category:"Space",image:"photo-1522030299830-16b8d3d049fe",desc:"The Moon is Earth's natural satellite. Its changing appearance during the month is caused by the changing positions of the Moon, Earth and Sun."},
+{title:"The Sun",category:"Space",image:"photo-1506318137071-a8e063b4bec0",desc:"The Sun is a star at the centre of our Solar System. It produces energy through nuclear fusion in its core."},
+{title:"Exoplanets",category:"Space",image:"photo-1446776811953-b23d57bd21aa",desc:"Exoplanets are planets that orbit stars beyond our Sun. Scientists study them to understand how planetary systems form."},
+{title:"Gravity",category:"Physics",image:"photo-1451187580459-43490279c0fa",desc:"Gravity is an attractive interaction between objects with mass. It keeps planets in orbit and gives objects weight near Earth."},
+{title:"Light",category:"Physics",image:"photo-1519608487953-e999c86e7455",desc:"Light is electromagnetic radiation that can travel through empty space. Visible light is the part detected by human eyes."},
+{title:"Electricity",category:"Physics",image:"photo-1497435334941-8c899ee9e8e9",desc:"Electricity involves the presence and movement of electric charges. It powers many devices used in everyday life."},
+{title:"Magnetism",category:"Physics",image:"photo-1509228468518-180dd4864904",desc:"Magnetism is a force associated with moving electric charges and magnetic materials. Earth itself has a magnetic field."},
+{title:"Sound Waves",category:"Physics",image:"photo-1478737270239-2f02b77fc618",desc:"Sound travels through materials as vibrations. It cannot travel through a vacuum because it needs a medium."},
+{title:"Atoms",category:"Chemistry",image:"photo-1532094349884-543bc11b234d",desc:"Atoms are the basic units of ordinary matter. They contain a nucleus surrounded by electrons."},
+{title:"Periodic Table",category:"Chemistry",image:"photo-1603126857599-f6e157fa2fe6",desc:"The periodic table organizes chemical elements by their atomic number and recurring chemical properties."},
+{title:"Chemical Reactions",category:"Chemistry",image:"photo-1603126857599-f6e157fa2fe6",desc:"Chemical reactions transform substances into new substances. Atoms are rearranged, while total mass is conserved in a closed system."},
+{title:"States of Matter",category:"Chemistry",image:"photo-1532187863486-abf9dbad1b69",desc:"The familiar states of matter are solid, liquid and gas. Plasma is another state found in stars and other environments."},
+{title:"DNA",category:"Biology",image:"photo-1530210124550-912dc1381cb8",desc:"DNA stores genetic instructions used in the growth, development and functioning of living organisms."},
+{title:"Human Brain",category:"Biology",image:"photo-1559757175-0eb30cd8c063",desc:"The brain is the control centre of the nervous system. It helps process information, coordinate movement and support memory."},
+{title:"Human Heart",category:"Biology",image:"photo-1576091160399-112ba8d25d1d",desc:"The heart is a muscular organ that pumps blood through the circulatory system, delivering oxygen and nutrients around the body."},
+{title:"Photosynthesis",category:"Biology",image:"photo-1441974231531-c6227db76b6e",desc:"Photosynthesis is the process by which plants, algae and some bacteria use light energy to make energy-rich sugars."},
+{title:"Cells",category:"Biology",image:"photo-1530026405186-ed1f139313f8",desc:"Cells are the basic structural and functional units of living organisms. Some organisms consist of one cell, while others contain many."},
+{title:"Volcanoes",category:"Earth Science",image:"photo-1500530855697-b586d89ba3ee",desc:"Volcanoes are openings in Earth's crust through which molten rock, gases and ash may reach the surface."},
+{title:"Earthquakes",category:"Earth Science",image:"photo-1464822759023-fed622ff2c3b",desc:"Earthquakes occur when energy is suddenly released in Earth's crust, often due to movement along faults."},
+{title:"Oceans",category:"Earth Science",image:"photo-1500375592092-40eb2168fd21",desc:"Earth's oceans cover most of the planet's surface and play a major role in climate, weather and supporting life."},
+{title:"Water Cycle",category:"Earth Science",image:"photo-1437482078695-73f5ca6c96e2",desc:"The water cycle describes how water moves through evaporation, condensation, precipitation and collection."},
+{title:"Artificial Intelligence",category:"Technology",image:"photo-1677442136019-21780ecad995",desc:"Artificial intelligence is a field of computing focused on systems that perform tasks such as recognizing patterns and understanding language."},
+{title:"Robotics",category:"Technology",image:"photo-1485827404703-89b55fcc595e",desc:"Robotics combines engineering and computing to design machines that can sense, move and perform tasks."},
+{title:"Satellites",category:"Technology",image:"photo-1451187580459-43490279c0fa",desc:"Artificial satellites orbit Earth or other celestial bodies. They support communication, navigation, weather forecasting and scientific research."},
+{title:"Microscopes",category:"Technology",image:"photo-1581093458791-9d42e3c5e8e1",desc:"Microscopes help scientists observe objects too small to be seen clearly with the unaided eye, including cells and microorganisms."}
+];
+
+const categories=["All","Space","Physics","Chemistry","Biology","Earth Science","Technology"];
+let active="All";
+const grid=document.getElementById("grid");
+const search=document.getElementById("search");
+const filters=document.getElementById("filters");
+
+categories.forEach(category=>{
+ const button=document.createElement("button");
+ button.className="filter"+(category==="All"?" active":"");
+ button.textContent=category;
+ button.addEventListener("click",()=>{
+  active=category;
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===button));
+  render();
+ });
+ filters.appendChild(button);
+});
+
+function render(){
+ const term=search.value.toLowerCase().trim();
+ const found=topics.filter(t=>
+  (active==="All"||t.category===active)&&
+  (t.title.toLowerCase().includes(term)||t.category.toLowerCase().includes(term)||t.desc.toLowerCase().includes(term))
+ );
+ grid.innerHTML="";
+ document.getElementById("empty").style.display=found.length?"none":"block";
+
+ found.forEach(topic=>{
+  const card=document.createElement("article");
+  card.className="card";
+  const img=document.createElement("img");
+  img.src="https://images.unsplash.com/"+topic.image+"?auto=format&fit=crop&w=700&q=80";
+  img.alt=topic.title;
+  img.onerror=()=>img.style.display="none";
+
+  const content=document.createElement("div");
+  content.className="card-content";
+  const tag=document.createElement("div");
+  tag.className="tag";
+  tag.textContent=topic.category;
+  const title=document.createElement("h3");
+  title.textContent=topic.title;
+  const desc=document.createElement("p");
+  desc.textContent=topic.desc;
+  const link=document.createElement("div");
+  link.className="explore";
+  link.textContent="Explore Topic →";
+
+  content.append(tag,title,desc,link);
+  card.append(img,content);
+  card.addEventListener("click",()=>openTopic(topic));
+  grid.appendChild(card);
+ });
+}
+
+function openTopic(topic){
+ document.getElementById("modalCategory").textContent=topic.category;
+ document.getElementById("modalTitle").textContent=topic.title;
+ document.getElementById("modalDescription").textContent=topic.desc;
+ document.getElementById("modal").style.display="flex";
+}
+function closeModal(){document.getElementById("modal").style.display="none"}
+document.getElementById("close").addEventListener("click",closeModal);
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeModal();
+});
+search.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
